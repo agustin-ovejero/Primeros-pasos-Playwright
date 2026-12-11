@@ -1,6 +1,15 @@
 import {test,expect} from "@playwright/test"
+// Importamos defineconfig para probar la configuración especial en el test
+import {defineConfig} from "@playwright/test"
+export default defineConfig({
+  use: {
+    // Emulates the browser locale.
+    locale: 'es-ES', // No funciono, tuve que ponerlo en el config de playbright
+    timezoneId: 'Europe/Madrid',
+  },
+});
 
-// Estructura: nombre del test, especificaciones paso a paso
+// Estructa: nombre del test, especificaciones paso a paso
 test("T01-Login happy path",async({page})=>{
 
     // Vamos a la pagina
@@ -17,5 +26,5 @@ test("T01-Login happy path",async({page})=>{
     // 3.Paso: Presionar el botón iniciar sessión
     await page.getByTestId("login-submit").click()
     // 4.Paso: Comprobamos que estamos en la pagina
-    await expect(page.getByTestId("page-title")).toContainText("Mi account")
+    await expect(page.getByTestId("page-title")).toContainText("Mi cuenta")
 });
